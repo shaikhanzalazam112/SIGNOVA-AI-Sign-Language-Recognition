@@ -1,0 +1,6 @@
+{
+  "name": "SIGNOVA AI - Sign Language Recognition System",
+  "description": "Production-grade AI-powered American Sign Language (ASL) recognition system with real-time MediaPipe hand tracking, 21-landmark 63D feature extraction, Static & Temporal ANN models, Word & Sentence Builder, and interactive practice lab.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
