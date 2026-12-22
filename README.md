@@ -287,7 +287,7 @@ Screenshots and a demonstration video can be added here to showcase the applicat
 - 3D Learning Avatar
 - SIGNOVA ARCADE
 
-> Add actual project screenshots inside a `screenshots/` directory and link them here.
+> Add actual project screenshots inside a `https://github.com/shaikhanzalazam112/SIGNOVA-AI-Sign-Language-Recognition/tree/main/screenshots` directory 
 
 ## Limitations and Scope
 
