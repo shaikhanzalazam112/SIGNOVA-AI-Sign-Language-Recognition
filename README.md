@@ -1,72 +1,342 @@
 # SIGNOVA AI — AI-Powered Sign Language Recognition System
 
-American Sign Language (ASL) fingerspelling recognition system (`A–Z`) powered by MediaPipe Hand Landmarker (21 3D landmarks / 63 features), a **Static Alphabet ANN** (`signova_static_ann.keras`), and a **Temporal Movement ANN** (`signova_temporal_ann.keras` for 30-frame movement letters `J` and `Z`), paired with automated Word & Sentence Builders, Practice Mode, AI Assistant, Flashcards, 3D Learning Avatar, and **SIGNOVA – ALPHABET RUNNER**.
+<p align="center">
+  <strong>Bridging Communication Through Artificial Intelligence</strong>
+</p>
+
+<p align="center">
+  An AI-powered American Sign Language (ASL) fingerspelling recognition system using MediaPipe, Artificial Neural Networks, and real-time computer vision.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11-blue?logo=python" alt="Python">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react" alt="React">
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript" alt="TypeScript">
+  <img src="https://img.shields.io/badge/AI-ANN%20%2F%20ML-purple" alt="AI ANN">
+  <img src="https://img.shields.io/badge/Computer%20Vision-MediaPipe-orange" alt="MediaPipe">
+  <img src="https://img.shields.io/badge/Status-Academic%20Project-success" alt="Project status">
+</p>
 
 ---
 
-## Academic Credentials
-- **Project**: SIGNOVA AI: Sign Language Recognition with Live Camera Using Artificial Neural Networks
-- **Department**: Department of Artificial Intelligence, BSAI 5A
-- **University**: SZABIST University, Hyderabad Campus, Pakistan
-- **Lead Author**: Anzal Azam Shaikh (24108106)
-- **Co-Author**: Khubal Innayat Abbasi (24108116)
-- **Supervisor**: Ms. Faiza Iqbal
-- **Dataset Source**: Kaggle ASL Alphabet Dataset (`grassknoted/asl-alphabet`, `A–Z` subset — `78,000` original JPG images, `62,417` extracted 63D vectors) + `103` temporal `J`/`Z` sequences
-- **Verified Evaluation Metrics**:
-  - **Static ANN (`63-256-128-64-26`, 58,522 params)**: **99.26%** held-out test accuracy (`9,363` test samples, loss `0.0321`, 50 epochs)
-  - **Temporal ANN (`1890-128-64-32-2`, 252,514 params)**: **94.12%** held-out test accuracy (`17` test sequences, 67 epochs); **98.06%** on all `103` clips (`J: 51/51`, `Z: 50/52`)
+## Overview
 
----
+**SIGNOVA AI** is an intelligent sign language recognition system designed to recognize American Sign Language (ASL) fingerspelling gestures from A to Z using computer vision and Artificial Neural Networks.
 
-## Navigation & Core Modules (21 Sections — Exact Match to Preview)
-1. **Home**: System overview, model readiness, authors card, and 5-stage processing pipeline.
-2. **Live Recognition**: Real-time webcam detection with Start/Stop/Reset controls, Auto (`A–Z` + Temporal `J/Z`), Static-Only, and Movement-Only modes, 3D landmark visualizer, and prediction history.
-3. **Word Builder**: Automated sign hold capture (`A–Z`) with stability buffer, cooldown, and persistent saved words.
-4. **ANN Analytics**: Dual-model layer specifications, Table 1, Table 2, Figure 11 J/Z diagnostic comparison, Table 3 dataset landmark audit, and 50-epoch training history.
-5. **ANN Experiment Lab**: Interactive Kaggle JPG image classifier, full 26×26 confusion matrix PNG (`SIGNOVA AI — ANN Test Confusion Matrix`), scikit-learn classification report, and hyperparameter reference configuration.
-6. **AI Explainability**: 5-digit joint angle decomposition and distal landmark salience ranking.
-7. **Performance Monitor**: Measured FPS, MediaPipe latency, StandardScaler latency, ANN forward-pass latency, and browser hardware acceleration diagnostics.
-8. **Dataset Intelligence**: Verified `78,000` image / `62,417` vector breakdown, directory tree, per-class Kaggle sample gallery (`A–Z`), and custom CSV inspection.
-9. **Sentence Builder**: Assemble sentences from saved words captured in Word Builder.
-10. **Practice Mode**: Interactive `A–Z` visual practice trainer with anatomical joint feedback.
-11. **Sign History**: Timestamped audit log with search, filtering, and CSV/JSON export.
-12. **Reports & Exports**: Printable report, CSV/JSON diagnostic exports, research paper PDF download, and exact Preview ZIP export.
-13. **Settings**: Camera selection, resolution, confidence threshold, stability hold frames, cooldown, and skeleton styling.
-14. **About SIGNOVA AI**: Academic credentials, methodology summary, and architecture limitations.
-15. **AI Assistant**: Educational tutor grounded strictly in SIGNOVA's actual models, metrics, and A–Z reference material.
-16. **Flashcards**: Interactive A–Z ASL study deck with progress tracking.
-17. **3D Learning Avatar**: Interactive Three.js articulated 3D hand demonstrator for A–Z signs.
-18. **Video Learning Sessions**: Embedded ASL video player with play/pause/replay, speed control (`0.5x`–`2x`), fullscreen mode, `CC` subtitles, anatomy descriptions, and single-sign repeat loop.
-19. **Gesture Motion Trail**: Real-time 21-landmark spatial trajectory visualizer, velocity heatmap, dynamic `J`/`Z` ghost guides, and interactive sketch kinematics.
-20. **Sign Language World Explorer**: Interactive global atlas of 12 natural sign languages, linguistic family arcs, one-handed vs. two-handed alphabet filtering, and side-by-side comparison.
-21. **SIGNOVA ARCADE**: Standalone **SIGNOVA – ALPHABET RUNNER** 2D endless-running adventure across 4 worlds with missions, skins, leaderboard, keyboard controls, and optional live webcam ASL bonus challenges (`Static ANN` & `Temporal ANN`).
+The system combines MediaPipe Hand Landmarker technology with two trained neural network models to recognize static alphabet gestures and movement-based letters **J** and **Z**.
 
----
+SIGNOVA AI also provides an interactive learning environment with word and sentence construction, practice tools, visual learning modules, analytics, and an educational AI assistant.
 
-## Opening & Running in VS Code (Exact Preview Match)
+**Project Objective:** To explore how artificial intelligence and computer vision can support accessible communication and interactive sign language learning.
 
-### 1. Correct Folder to Open
-Extract `SIGNOVA_EXACT_PREVIEW_PROJECT.zip` and open the extracted **`SIGNOVA_EXACT_PREVIEW_PROJECT`** folder (the folder containing `package.json`, `index.html`, `src/`, and `public/`) directly in VS Code. *(Do **not** open `extracted_signova/SIGNOVA_AI`, which is an archived Python/Streamlit reference folder unrelated to the React Preview.)*
+## Key Highlights
 
-### 2. Prerequisites
-- **Node.js 20.19+ or 22.12+** (required by Vite 8; tested on Node 22 / npm 10)
+- Real-time hand landmark detection using MediaPipe.
+- 21 three-dimensional hand landmarks.
+- 63 numerical hand-coordinate features.
+- Static ANN for alphabet recognition (A–Z).
+- Temporal ANN for movement-based letters (J and Z).
+- Automated Word Builder and Sentence Builder.
+- Interactive ASL practice and flashcards.
+- Three-dimensional hand learning avatar.
+- Model analytics and performance monitoring.
+- SIGNOVA – ALPHABET RUNNER learning game.
 
-### 3. Terminal Commands (VS Code Integrated Terminal)
+## System Architecture
+
+SIGNOVA AI follows a computer-vision and neural-network-based processing pipeline.
+
+```text
+        Webcam / Hand Image
+                 |
+                 v
+       MediaPipe Hand Landmarker
+                 |
+                 v
+        21 Hand Landmarks
+                 |
+                 v
+       63 Coordinate Features
+                 |
+          +------+------+
+          |             |
+          v             v
+      Static ANN    Temporal ANN
+       A–Z            J / Z
+          |             |
+          +------+------+
+                 |
+                 v
+        Prediction Processing
+                 |
+                 v
+       Word & Sentence Builder
+                 |
+                 v
+        Interactive User Interface
+```
+
+## Artificial Neural Network Models
+
+SIGNOVA AI uses two separate ANN models for different gesture-recognition tasks.
+
+### 1. Static Alphabet ANN
+
+The Static ANN recognizes individual alphabet gestures using 63 hand-landmark features extracted through MediaPipe.
+
+| Model Specification | Value |
+|---|---:|
+| Input features | 63 |
+| Architecture | 63–256–128–64–26 |
+| Output classes | 26 |
+| Trainable parameters | 58,522 |
+| Training epochs | 50 |
+| Test samples | 9,363 |
+| Test accuracy | **99.26%** |
+| Test loss | 0.0321 |
+
+### 2. Temporal Movement ANN
+
+The Temporal ANN recognizes movement-based ASL letters J and Z using sequences of hand landmarks across 30 frames.
+
+| Model Specification | Value |
+|---|---:|
+| Frames per sequence | 30 |
+| Features per frame | 63 |
+| Total input features | 1,890 |
+| Architecture | 1890–128–64–32–2 |
+| Output classes | J and Z |
+| Trainable parameters | 252,514 |
+| Training epochs | 67 |
+| Test sequences | 17 |
+| Held-out test accuracy | **94.12%** |
+| Accuracy across all 103 clips | **98.06%** |
+
+**Evaluation note:** The temporal held-out test set contains only 17 sequences. Its result is preliminary and should be interpreted with this limited sample size in mind. The overall 103-clip result is reported separately and is not a substitute for held-out evaluation.
+
+## Dataset
+
+The project uses the Kaggle ASL Alphabet Dataset:
+
+**Dataset:** `grassknoted/asl-alphabet`
+
+Dataset processing details:
+
+- 78,000 original JPG images.
+- A–Z alphabet subset.
+- 62,417 extracted 63-dimensional landmark vectors.
+- 103 additional temporal J/Z sequences.
+
+The dataset is processed using MediaPipe to extract hand landmark information for neural network training and evaluation.
+
+## Application Modules
+
+SIGNOVA AI includes 21 application sections organized into the following functional areas.
+
+### Recognition and Construction
+
+1. **Home** — System overview, model readiness, and processing pipeline.
+2. **Live Recognition** — Real-time webcam recognition with static and movement-based prediction modes.
+3. **Word Builder** — Captures stable alphabet predictions and constructs words.
+4. **Sentence Builder** — Combines saved words into sentences.
+5. **Sign History** — Searchable prediction history with CSV and JSON exports.
+
+### AI Intelligence and Analytics
+
+6. **ANN Analytics** — Model architecture, dataset analysis, training history, and evaluation information.
+7. **ANN Experiment Lab** — Image classification experiments, confusion matrix, and classification report.
+8. **AI Explainability** — Hand-joint angle analysis and landmark salience information.
+9. **Performance Monitor** — FPS and inference performance diagnostics.
+10. **Dataset Intelligence** — Dataset exploration, sample gallery, and CSV inspection.
+11. **AI Assistant** — Educational assistant based on SIGNOVA's reference material and system information.
+
+### Learning and Practice
+
+12. **Practice Mode** — Interactive alphabet practice.
+13. **Flashcards** — A–Z learning cards and progress tracking.
+14. **3D Learning Avatar** — Interactive Three.js hand demonstrator.
+15. **Video Learning Sessions** — ASL video learning with playback and subtitle controls.
+16. **Gesture Motion Trail** — Hand landmark trajectories and movement visualization.
+17. **Sign Language World Explorer** — Interactive exploration of sign languages.
+
+### Additional Tools
+
+18. **Reports & Exports** — Printable reports and diagnostic exports.
+19. **Settings** — Camera, recognition, and visualization settings.
+20. **About SIGNOVA AI** — Academic information, methodology, and project limitations.
+21. **SIGNOVA ARCADE** — SIGNOVA – ALPHABET RUNNER, an interactive alphabet-learning game with optional webcam challenges.
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React 19, TypeScript |
+| Build Tool | Vite |
+| Styling and UI | Project frontend components and styles |
+| AI and Machine Learning | Artificial Neural Networks |
+| Computer Vision | MediaPipe Hand Landmarker |
+| Model Framework | TensorFlow / Keras |
+| Numerical Processing | NumPy, Pandas |
+| Backend | Python, FastAPI |
+| API Server | Uvicorn |
+| 3D Visualization | Three.js |
+| Evaluation | scikit-learn |
+| Development | VS Code, Git, GitHub |
+
+## Project Structure
+
+```text
+SIGNOVA-AI/
+│
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── modules/
+│   └── ...
+│
+├── public/
+│   ├── models/
+│   ├── mediapipe/
+│   ├── dataset/
+│   └── reports/
+│
+├── backend/
+│   └── main.py
+│
+├── package.json
+├── index.html
+├── requirements.txt
+├── run_local.bat
+└── README.md
+```
+
+*The structure above is a high-level overview. Refer to the actual repository for the complete directory listing.*
+
+## Installation and Setup
+
+### Prerequisites
+
+- Node.js 20.19+ or 22.12+.
+- npm.
+- Visual Studio Code (recommended).
+- Google Chrome or Microsoft Edge for webcam features.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/shaikhanzalazam112/SIGNOVA-AI-Sign-Language-Recognition.git
+```
+
+### 2. Open the Project
+
+```bash
+cd SIGNOVA-AI-Sign-Language-Recognition
+```
+
+Open the folder containing `package.json` in Visual Studio Code.
+
+### 3. Install Frontend Dependencies
+
 ```bash
 npm install
+```
+
+### 4. Start the Development Server
+
+```bash
 npm run dev
 ```
-Then open **`http://localhost:3000`** in Chrome or Edge and allow webcam access when prompted.
 
-### 4. Windows One-Click Launcher
-Double-click `run_local.bat` inside the `SIGNOVA_EXACT_PREVIEW_PROJECT` folder.
+Open the local address shown in the terminal. The configured application preview uses:
 
-### 5. Environment Variables, Models & Camera Notes
-- **Environment Variables**: No API keys or `.env` configuration are required to run the complete Preview application. `.env.example` is included only as a placeholder reference.
-- **Bundled Browser Models & Assets**: All browser-runnable assets (`public/models/static_ann_bundle.json`, `public/models/temporal_ann_bundle.json`, `public/models/hand_landmarker.task`, `public/mediapipe/wasm/*`, `public/dataset/*`, `public/reports/*`) are included directly inside `public/` and load automatically.
-- **Webcam Permissions**: Live Recognition, Word Builder, Practice Mode, and optional Arcade ASL webcam features require Chrome/Edge camera permission on `http://localhost:3000` (or `https://`). If a webcam is unavailable, static Kaggle test images (`A_test.jpg`–`Z_test.jpg`) or uploaded hand photos can be tested directly.
-- **Optional Python FastAPI Inference Server** (only needed if you separately want to invoke the `.keras` and `.joblib` artifacts over HTTP on port `8000`):
-  ```bash
-  pip install -r requirements.txt
-  python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
-  ```
+```text
+http://localhost:3000
+```
+
+### 5. Windows One-Click Launch
+
+Alternatively, double-click:
+
+```text
+run_local.bat
+```
+
+### Optional: Python FastAPI Inference Server
+
+The browser-based preview includes its bundled model assets. The separate Python inference server is optional.
+
+To start it:
+
+```bash
+pip install -r requirements.txt
+python -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+## Screenshots and Demonstration
+
+Screenshots and a demonstration video can be added here to showcase the application's interface and recognition workflow.
+
+**Suggested screenshots:**
+
+- Home Dashboard
+- Live Recognition
+- ANN Analytics
+- ANN Experiment Lab
+- Word Builder and Sentence Builder
+- Practice Mode
+- 3D Learning Avatar
+- SIGNOVA ARCADE
+
+> Add actual project screenshots inside a `screenshots/` directory and link them here.
+
+## Limitations and Scope
+
+SIGNOVA AI is an ASL alphabet and fingerspelling recognition prototype.
+
+- Its recognition scope is A–Z, including dedicated movement recognition for J and Z.
+- It is not a complete natural ASL sentence translator.
+- It does not interpret the complete facial grammar, body posture, or natural syntax of ASL.
+- Temporal model evaluation is preliminary because the held-out test set contains only 17 sequences.
+- Recognition performance may vary with camera quality, lighting, hand visibility, and gesture execution.
+
+These limitations define the current scope of the academic prototype and provide opportunities for future improvement.
+
+## Future Development
+
+Potential future improvements include:
+
+- Expanded continuous sign-language recognition.
+- Larger and more diverse temporal datasets.
+- Improved recognition across different lighting and camera conditions.
+- Additional sign-language learning resources.
+- Further evaluation with larger independent test datasets.
+
+## Academic Information
+
+**Project Title:** SIGNOVA AI — Sign Language Recognition with Live Camera Using Artificial Neural Networks
+
+**Department:** Department of Artificial Intelligence, BSAI 5A
+
+**Institution:** SZABIST University, Hyderabad Campus, Pakistan
+
+**Project Authors:**
+- Anzal Azam Shaikh
+- Khubal Innayat Abbasi
+
+**Supervisor:** Ms. Faiza Iqbal
+
+## Acknowledgements
+
+We acknowledge the contributors of the Kaggle ASL Alphabet Dataset and the developers of MediaPipe and the open-source technologies used in this project.
+
+## Project Credits
+
+**SIGNOVA AI — Bridging Communication Through Artificial Intelligence**
+
+Designed and developed as an academic Artificial Intelligence project at SZABIST University, Hyderabad Campus.
+
+---
+
+<p align="center">
+  <strong>Making Sign Language Learning More Interactive Through AI.</strong>
+</p>
