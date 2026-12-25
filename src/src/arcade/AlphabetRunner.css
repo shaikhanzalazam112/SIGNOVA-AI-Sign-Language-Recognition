@@ -1,0 +1,43 @@
+/* Scoped styles strictly for SIGNOVA - Alphabet Runner arcade module */
+.signova-arcade-root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.signova-arcade-root .arcade-stage-bg {
+  background: radial-gradient(circle at 18% 15%, rgba(56, 189, 248, 0.22), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(250, 204, 21, 0.16), transparent 42%),
+    linear-gradient(145deg, #0f172a 0%, #172554 55%, #1e1b4b 100%);
+}
+
+.signova-arcade-root .arcade-card {
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 14px 35px -10px rgba(15, 23, 42, 0.45);
+}
+
+.signova-arcade-root .arcade-btn-press {
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.signova-arcade-root .arcade-btn-press:active {
+  transform: translateY(2px);
+}
+
+.signova-arcade-root .tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes arcade-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.signova-arcade-root .arcade-float {
+  animation: arcade-float 3s ease-in-out infinite;
+}
