@@ -1,0 +1,42 @@
+{
+    "test_accuracy": 0.9926305413246155,
+    "test_loss": 0.032075393944978714,
+    "classes": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "W",
+        "X",
+        "Y",
+        "Z"
+    ],
+    "train_samples": 43691,
+    "validation_samples": 9363,
+    "test_samples": 9363,
+    "features": 63,
+    "architecture": [
+        256,
+        128,
+        64,
+        26
+    ]
+}
